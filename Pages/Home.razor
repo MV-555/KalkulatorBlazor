@@ -1,0 +1,67 @@
+﻿@page "/"
+
+<h3>Kalkulator</h3>
+
+<div class="mb-3">
+    <input type="number" @bind="Liczba1" class="form-control" placeholder="Pierwsza liczba" />
+</div>
+
+<div class="mb-3">
+    <input type="number" @bind="Liczba2" class="form-control" placeholder="Druga liczba" />
+</div>
+
+<div class="mb-3">
+    <select @bind="Operacja" class="form-select">
+        <option value="+">Dodawanie</option>
+        <option value="-">Odejmowanie</option>
+        <option value="*">Mnożenie</option>
+        <option value="/">Dzielenie</option>
+    </select>
+</div>
+
+<button class="btn btn-primary" @onclick="Oblicz">Oblicz</button>
+<button class="btn btn-secondary ms-2" @onclick="Reset">Reset</button>
+
+@if (!string.IsNullOrEmpty(WynikTekst))
+{
+    <div class="alert alert-info mt-3">
+        Wynik: @WynikTekst
+    </div>
+}
+
+@code {
+    private double Liczba1;
+    private double Liczba2;
+    private string Operacja = "+";
+    private string WynikTekst;
+
+    private void Oblicz()
+    {
+        try
+        {
+            double wynik = Operacja switch
+            {
+                "+" => Liczba1 + Liczba2,
+                "-" => Liczba1 - Liczba2,
+                "*" => Liczba1 * Liczba2,
+                "/" when Liczba2 != 0 => Liczba1 / Liczba2,
+                "/" => throw new DivideByZeroException(),
+                _ => 0
+            };
+
+            WynikTekst = wynik.ToString();
+        }
+        catch
+        {
+            WynikTekst = "Nie można dzielić przez zero!";
+        }
+    }
+
+    private void Reset()
+    {
+        Liczba1 = 0;
+        Liczba2 = 0;
+        Operacja = "+";
+        WynikTekst = "";
+    }
+}
